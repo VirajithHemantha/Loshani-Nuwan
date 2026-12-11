@@ -28,7 +28,7 @@ export const PoruwaEvent: React.FC = () => {
               </h2>
 
               <p className="text-stone-500/90 font-serif text-lg sm:text-xl leading-relaxed mb-16 max-w-lg">
-                A beautiful afternoon of dining, blessings, and celebration following our wedding ceremony, starting from 11:00 AM onwards.
+                An evening of dining, blessings, and celebration with our loved ones, from 6:30 PM onwards.
 
               </p>
 
@@ -40,41 +40,31 @@ export const PoruwaEvent: React.FC = () => {
                     <Calendar className="w-5 h-5 text-poruwa-primary" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">Saturday, September 19, 2026</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Jetwing Blue Negombo</p>
+                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">Thursday, March 4, 2027</h4>
+                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Marino Beach Hotel, Colombo 03</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Marino+Beach+Hotel+Colombo+03"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 mt-3 text-[10px] uppercase tracking-[0.25em] font-bold text-poruwa-primary hover:text-stone-800 transition-colors"
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      Get Directions
+                    </a>
                   </div>
                 </div>
 
                 {/* Timeline Items */}
                 <div className="relative group">
-                  <div className="absolute top-1/2 -translate-y-1/2 -left-[64px] sm:-left-[74px] w-12 h-12 bg-white rounded-full border border-poruwa-primary/30 shadow-sm flex items-center justify-center group-hover:border-poruwa-primary transition-all duration-500">
-                    <Clock className="w-5 h-5 text-poruwa-light" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">11:00 AM</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Guest Arrival</p>
-                  </div>
-                </div>
-
-                <div className="relative group">
                   <div className="absolute top-1/2 -translate-y-1/2 -left-[64px] sm:-left-[74px] w-12 h-12 bg-poruwa-primary rounded-full border border-poruwa-primary shadow-md flex items-center justify-center transform group-hover:scale-110 transition-all duration-500">
-                    <Heart className="w-5 h-5 text-white" />
+                    <Clock className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">11:30 AM</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Couple's Grand Entrance</p>
+                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">06:30 PM</h4>
+                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Onwards</p>
                   </div>
                 </div>
 
-                <div className="relative group">
-                  <div className="absolute top-1/2 -translate-y-1/2 -left-[64px] sm:-left-[74px] w-12 h-12 bg-white rounded-full border border-poruwa-primary/30 shadow-sm flex items-center justify-center group-hover:border-poruwa-primary transition-all duration-500">
-                    <Clock className="w-5 h-5 text-poruwa-light" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-xl sm:text-2xl text-stone-800 mb-1 group-hover:text-poruwa-primary transition-colors duration-500">04:00 PM</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">Conclusion of Celebration</p>
-                  </div>
-                </div>
 
               </div>
             </motion.div>
@@ -90,10 +80,10 @@ export const PoruwaEvent: React.FC = () => {
             >
               <div className="absolute -inset-4 sm:-inset-6 border-[2px] border-poruwa-light/60 rounded-[3rem] -z-10 -translate-x-4 sm:-translate-x-8 translate-y-4 sm:translate-y-8" />
 
-              <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-[3rem] overflow-hidden border-[6px] sm:border-[8px] border-white shadow-xl bg-poruwa-bg group flex items-center justify-center">
+              <div className="relative aspect-square rounded-[3rem] overflow-hidden border-[6px] sm:border-[8px] border-white shadow-xl bg-poruwa-bg group flex items-center justify-center">
                 <img
-                  src="/15.jpg"
-                  alt="Poruwa Ceremony"
+                  src="/staah-marino-beach-min.jpg"
+                  alt="Marino Beach Hotel"
                   className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-poruwa-primary/20 to-transparent mix-blend-overlay opacity-60 group-hover:opacity-30 transition-opacity duration-1000" />

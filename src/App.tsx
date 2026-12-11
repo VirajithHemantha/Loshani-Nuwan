@@ -4,13 +4,10 @@ import { Music, Music2, Volume2, VolumeX } from 'lucide-react';
 import { FloatingPetals } from './components/FloatingPetals';
 
 import { Countdown } from './components/Countdown';
-import { ChurchEvent } from './components/ChurchEvent';
 import { PoruwaEvent } from './components/PoruwaEvent';
 import { CoupleDetails } from './components/CoupleDetails';
 import { StorySection } from './components/StorySection';
 // Removed Timeline import
-import { Gallery } from './components/Gallery';
-import { AddressesSection } from './components/AddressesSection';
 import { RSVPForm } from './components/RSVPForm';
 import { Footer } from './components/Footer';
 
@@ -22,7 +19,7 @@ export default function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [showIntro, setShowIntro] = useState(true);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const weddingDate = new Date('2026-09-19T09:30:00');
+  const weddingDate = new Date('2027-03-04T18:30:00');
   const startMusic = () => {
     if (audioRef.current && !isMusicPlaying) {
       audioRef.current.play().catch(err => console.log("Audio play blocked: ", err));
@@ -112,32 +109,16 @@ export default function App() {
             <section id="couple" className="py-16 sm:py-32 bg-gradient-to-b from-brand-ivory to-brand-champagne relative overflow-hidden">
               <CornerFlowers position="top-right" opacity={0.6} scale={1.5} />
               <CornerFlowers position="bottom-left" opacity={0.6} scale={1.5} />
-              {/* Couple photo watermark */}
-              <div
-                className="absolute inset-0 bg-[url('/5.jpg')] bg-cover bg-[position:50%_30%] opacity-[0.3] pointer-events-none"
-                style={{ maskImage: 'radial-gradient(ellipse at center, black 50%, transparent 90%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 50%, transparent 90%)' }}
-              />
               <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] pointer-events-none" />
               <CoupleDetails />
-            </section>
-
-            <section id="church">
-              <ChurchEvent />
             </section>
 
             <section id="reception">
               <PoruwaEvent />
             </section>
 
-            <section id="gallery">
-              <Gallery />
-            </section>
 
 
-
-            <section id="addresses" className="py-16 sm:py-32 bg-brand-ivory">
-              <AddressesSection />
-            </section>
 
             <section id="rsvp" className="py-16 sm:py-32 bg-brand-ivory relative overflow-hidden">
               <CornerFlowers position="top-right" opacity={0.6} scale={1.6} />

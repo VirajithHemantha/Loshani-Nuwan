@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MailOpen, SkipForward } from 'lucide-react';
 
 // Change this to your own intro clip (put the file in /public)
-const INTRO_VIDEO_SRC = '/give_beautiful_live_video_202604291917.mp4';
+const INTRO_VIDEO_SRC = '/give_this_as_animation_video_cc28f124.mp4';
+const INTRO_MAX_SECONDS = 4;
 
 interface IntroVideoProps {
   /** Called when the guest taps "View Invitation" (a user gesture — safe to start music here) */
@@ -48,11 +49,6 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onStart, onComplete }) =
             transition={{ duration: 0.8 }}
             className="absolute inset-0 z-50 flex items-center justify-center bg-brand-ivory px-6"
           >
-            {/* Couple photo watermark */}
-            <div
-              className="absolute inset-0 bg-[url('/2.jpg')] bg-cover bg-[position:50%_30%] opacity-[0.3] pointer-events-none"
-              style={{ maskImage: 'radial-gradient(ellipse at center, black 50%, transparent 90%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 50%, transparent 90%)' }}
-            />
             <div className="relative text-center flex flex-col items-center">
               <motion.div
                 initial={{ scale: 0.9, opacity: 0 }}
@@ -68,7 +64,7 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onStart, onComplete }) =
                 transition={{ duration: 1, delay: 0.1 }}
                 className="font-display text-4xl sm:text-6xl text-stone-800 mb-3"
               >
-                Loshani <span className="italic text-brand-primary">&</span> Nuwan
+                Deshani <span className="italic text-brand-primary">&</span> Sampath
               </motion.p>
               <motion.p
                 initial={{ y: 15, opacity: 0 }}
@@ -76,7 +72,7 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onStart, onComplete }) =
                 transition={{ duration: 1, delay: 0.2 }}
                 className="font-serif italic text-stone-500 mb-10 tracking-wide"
               >
-                19 . 09 . 2026
+                04 . 03 . 2027
               </motion.p>
               <motion.button
                 onClick={handleStart}
@@ -100,6 +96,7 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onStart, onComplete }) =
         muted
         preload="auto"
         onEnded={finish}
+        onTimeUpdate={(e) => { if (e.currentTarget.currentTime >= INTRO_MAX_SECONDS) { e.currentTarget.pause(); finish(); } }}
         onError={() => setTimeout(finish, 800)}
       >
         <source src={INTRO_VIDEO_SRC} type="video/mp4" />

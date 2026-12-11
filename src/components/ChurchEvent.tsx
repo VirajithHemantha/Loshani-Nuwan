@@ -39,8 +39,17 @@ export const ChurchEvent: React.FC = () => {
                     <Calendar className="w-5 h-5 text-church-primary" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-church-primary transition-colors duration-500">Saturday, September 19, 2026</h4>
-                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">St. Mary’s Church Negombo</p>
+                    <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-1 group-hover:text-church-primary transition-colors duration-500">Saturday, March 20, 2027</h4>
+                    <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-bold">St. Anthony’s Church, Colombo</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=St+Anthony%27s+Church+Colombo"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 mt-3 text-[10px] uppercase tracking-[0.25em] font-bold text-church-primary hover:text-stone-800 transition-colors"
+                    >
+                      <MapPin className="w-3.5 h-3.5" />
+                      Get Directions
+                    </a>
                   </div>
                 </div>
 
@@ -91,11 +100,11 @@ export const ChurchEvent: React.FC = () => {
             >
               <div className="absolute -inset-4 sm:-inset-6 border-[2px] border-church-light/50 rounded-t-full -z-10 translate-x-4 sm:translate-x-8 translate-y-4 sm:translate-y-8" />
               
-              <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-t-full overflow-hidden border-[6px] sm:border-[8px] border-white shadow-xl bg-church-bg group flex items-center justify-center">
+              <div className="relative aspect-square rounded-t-full overflow-hidden border-[6px] sm:border-[8px] border-white shadow-xl bg-church-bg group flex items-center justify-center">
                 <img 
-                  src="/1.jpg" 
-                  alt="Church Function" 
-                  className="w-full h-full object-cover object-left transition-transform duration-[2s] ease-out group-hover:scale-105"
+                  src="/sample/venue-church.jpg"
+                  alt="St. Anthony’s Church" 
+                  className="w-full h-full object-cover object-center transition-transform duration-[2s] ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-church-primary/10 mix-blend-overlay opacity-60 group-hover:opacity-20 transition-opacity duration-1000" />
               </div>
