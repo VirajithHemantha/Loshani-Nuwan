@@ -87,6 +87,22 @@
   border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
+/* Fades a photo's edges into the section colour behind it */
+.photo-melt {
+  mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 8%, #000 78%, transparent);
+  mask-composite: intersect;
+}
+
+@media (min-width: 1024px) {
+  .photo-melt {
+    mask-image:
+      linear-gradient(to right, #000 78%, transparent),
+      linear-gradient(to bottom, transparent, #000 8%, #000 88%, transparent);
+  }
+}
+
 .sakura-petal {
   pointer-events: none;
   position: fixed;

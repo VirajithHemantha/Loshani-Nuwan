@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MailOpen, SkipForward } from 'lucide-react';
+import { BRIDE_NAME, GROOM_NAME } from '../wedding';
 
 // Change this to your own intro clip (put the file in /public)
 const INTRO_VIDEO_SRC = '/give_this_as_animation_video_cc28f124.mp4';
@@ -64,7 +65,7 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onStart, onComplete }) =
                 transition={{ duration: 1, delay: 0.1 }}
                 className="font-display text-4xl sm:text-6xl text-stone-800 mb-3"
               >
-                Deshani <span className="italic text-brand-primary">&</span> Sampath
+                {BRIDE_NAME} <span className="italic text-brand-primary">&</span> {GROOM_NAME}
               </motion.p>
               <motion.p
                 initial={{ y: 15, opacity: 0 }}

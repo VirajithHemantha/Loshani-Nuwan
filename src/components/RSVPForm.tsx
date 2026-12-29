@@ -3,14 +3,18 @@ import { motion, AnimatePresence } from 'motion/react';
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { submitToGoogleSheet } from '../googleSheets';
+import { getGuestFromLocation } from '../guest';
 import { CheckCircle, Loader2, Heart, Sparkles } from 'lucide-react';
 
+// The name comes from the guest's personal link; they can still edit it
+const getEmptyForm = () => ({
+  fullName: getGuestFromLocation(window.location),
+  guests: '1',
+  wish: '',
+});
+
 export const RSVPForm: React.FC = () => {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    guests: '1',
-    dietaryNotes: '',
-  });
+  const [formData, setFormData] = useState(getEmptyForm);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -23,23 +27,20 @@ export const RSVPForm: React.FC = () => {
       await submitToGoogleSheet('rsvp', {
         fullName: formData.fullName,
         guests: normalizedGuests,
-        dietaryNotes: formData.dietaryNotes,
+        dietaryNotes: formData.wish, // the deployed Google script reads the wish under this name
         submittedAt: new Date().toISOString(),
       });
 
-      // Keep Firestore write as a secondary save without blocking sheet success.
-      try {
-        await addDoc(collection(db, 'rsvps'), {
-          ...formData,
-          guests: normalizedGuests,
-          createdAt: serverTimestamp(),
-        });
-      } catch (firestoreError) {
-        console.warn('Firestore RSVP backup failed:', firestoreError);
-      }
+      // Secondary save. Not awaited, so a slow or offline Firestore can't hold up the guest.
+      addDoc(collection(db, 'rsvps'), {
+        fullName: formData.fullName,
+        guests: normalizedGuests,
+        dietaryNotes: formData.wish,
+        createdAt: serverTimestamp(),
+      }).catch((firestoreError) => console.warn('Firestore RSVP backup failed:', firestoreError));
 
       setStatus('success');
-      setFormData({ fullName: '', guests: '1', dietaryNotes: '' });
+      setFormData(getEmptyForm());
     } catch (error) {
       console.error('Error sending RSVP to Google Sheets: ', error);
       setStatus('error');
@@ -149,14 +150,21 @@ export const RSVPForm: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-3 ml-2">Dietary Notes (Optional)</label>
+                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-stone-500 mb-3 ml-2">Your Wish (Optional)</label>
                   <textarea
-                    placeholder="We'd love to know if you have any allergies..."
+                    placeholder="Write your wishes for the couple..."
                     className="w-full bg-white/80 px-6 py-4 rounded-[2rem] border border-stone-200/60 focus:ring-2 focus:ring-brand-primary/30 focus:border-brand-primary-light/40 outline-none transition-all duration-300 h-28 resize-none font-serif italic text-lg shadow-inner placeholder:text-stone-300"
-                    value={formData.dietaryNotes}
-                    onChange={(e) => setFormData({ ...formData, dietaryNotes: e.target.value })}
+                    maxLength={499}
+                    value={formData.wish}
+                    onChange={(e) => setFormData({ ...formData, wish: e.target.value })}
                   />
                 </div>
+
+                {status === 'error' && (
+                  <p role="alert" className="text-center text-red-700 text-sm">
+                    Sorry, your response could not be sent. Please try again.
+                  </p>
+                )}
 
                 <div className="pt-4">
                   <button

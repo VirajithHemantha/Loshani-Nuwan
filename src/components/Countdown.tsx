@@ -29,7 +29,7 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
   }, [targetDate]);
 
   return (
-    <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-10 py-6">
+    <div className="grid grid-cols-4 w-full max-w-2xl mx-auto gap-2 sm:gap-6 lg:gap-4 xl:gap-8 py-6">
       {[
         { label: 'Days', value: timeLeft.days },
         { label: 'Hours', value: timeLeft.hours },
@@ -42,20 +42,20 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ delay: i * 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center min-w-[90px] sm:min-w-[130px] relative group"
+          className="flex flex-col items-center min-w-0 relative group"
         >
           {/* Glass background arch */}
           <div className="absolute inset-0 bg-brand-primary-deep/40 backdrop-blur-md border border-brand-primary-light/40 shadow-[0_15px_30px_rgba(0,0,0,0.2)] rounded-[3rem_3rem_1rem_1rem] sm:rounded-[4rem_4rem_1.5rem_1.5rem] group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-700 ease-out group-hover:-translate-y-3 pointer-events-none" />
 
-          <div className="relative pt-10 pb-8 px-4 flex flex-col items-center w-full z-10 transition-transform duration-700 group-hover:-translate-y-3">
+          <div className="relative pt-8 pb-6 sm:pt-10 sm:pb-8 px-1 flex flex-col items-center w-full z-10 transition-transform duration-700 group-hover:-translate-y-3">
             {/* Elegant number */}
-            <span className="text-5xl sm:text-6xl lg:text-7xl font-display font-medium text-white mb-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)] tabular-nums tracking-wide">
+            <span className="text-4xl sm:text-6xl xl:text-7xl font-display font-medium text-white mb-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)] tabular-nums tracking-wide">
               {String(item.value).padStart(2, '0')}
             </span>
             {/* Divider line */}
             <div className="w-10 h-[1.5px] bg-gradient-to-r from-transparent via-brand-primary-light/50 to-transparent mb-4" />
             {/* Label */}
-            <span className="text-[10px] sm:text-xs uppercase tracking-[0.4em] text-blue-100/90 font-semibold">{item.label}</span>
+            <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-blue-100/90 font-semibold">{item.label}</span>
           </div>
         </motion.div>
       ))}

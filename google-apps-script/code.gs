@@ -1,90 +1,61 @@
-const SPREADSHEET_ID = '1142ABNJVLxnSH7nUAf68-BjPh5CVTZX2ungN9ZRsHoA';
-const SHEET_NAMES = {
-  rsvp: 'rsvp',
-  wish: 'wish',
-};
+// RSVP -> Google Sheet, for Deshani & Sampath's wedding invitation
+const SPREADSHEET_ID = '1DNfOT8UHg2hC7mG07r0DxqeVEHEd1_krdmm5AGU0LHc';
+const TAB_NAME = 'RSVP';
+const HEADERS = ['Timestamp', 'Full Name', 'Guests', 'Wish'];
 
+// Run this once from the editor: it asks for permission and creates the RSVP tab.
+function setup() {
+  getRsvpTab();
+}
+
+// Receives each RSVP from the website
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
-    const sheetKey = ((e && e.parameter && e.parameter.sheet) || '').toLowerCase();
-    const payloadJson = (e && e.parameter && e.parameter.payload) || '{}';
+    lock.waitLock(20000); // guests replying at the same moment are saved one by one
 
-    if (!SHEET_NAMES[sheetKey]) {
-      return jsonResponse({ ok: false, error: 'Invalid sheet name. Use rsvp or wish.' });
+    const payload = JSON.parse((e && e.parameter && e.parameter.payload) || '{}');
+    const fullName = cleanText(payload.fullName);
+    if (!fullName) {
+      return jsonResponse({ ok: false, error: 'Full name is required.' });
     }
 
-    const payload = JSON.parse(payloadJson);
-    const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const sheetName = SHEET_NAMES[sheetKey];
-    const sheet = spreadsheet.getSheetByName(sheetName) || spreadsheet.insertSheet(sheetName);
+    getRsvpTab().appendRow([
+      new Date(),
+      fullName,
+      Number(payload.guests) || 1,
+      cleanText(payload.dietaryNotes), // the guest's wish
+    ]);
+    SpreadsheetApp.flush();
 
-    ensureHeaders(sheetKey, sheet);
-    sheet.appendRow(buildRow(sheetKey, payload));
-
-    return jsonResponse({ ok: true, sheet: sheetName });
+    return jsonResponse({ ok: true });
   } catch (error) {
-    return jsonResponse({
-      ok: false,
-      error: String(error && error.message ? error.message : error),
-    });
+    return jsonResponse({ ok: false, error: String((error && error.message) || error) });
+  } finally {
+    lock.releaseLock();
   }
 }
 
-function doGet(e) {
-  const action = ((e && e.parameter && e.parameter.action) || '').toLowerCase();
-
-  if (action === 'health') {
-    return jsonResponse({ ok: true, service: 'wedding-forms', timestamp: new Date().toISOString() });
-  }
-
-  return jsonResponse({ ok: true, message: 'Use POST with sheet=rsvp|wish and payload=<json>' });
+// Open the web app URL in a browser to check that it is running
+function doGet() {
+  return jsonResponse({ ok: true, message: 'RSVP service is running' });
 }
 
-function ensureHeaders(sheetKey, sheet) {
-  if (sheet.getLastRow() > 0) {
-    return;
+function getRsvpTab() {
+  const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const tab = spreadsheet.getSheetByName(TAB_NAME) || spreadsheet.insertSheet(TAB_NAME);
+  if (tab.getLastRow() === 0) {
+    tab.appendRow(HEADERS);
+    tab.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    tab.setFrozenRows(1);
   }
-
-  if (sheetKey === 'rsvp') {
-    sheet.appendRow(['Timestamp', 'Full Name', 'Guests', 'Dietary Notes', 'Submitted At (ISO)']);
-    return;
-  }
-
-  if (sheetKey === 'wish') {
-    sheet.appendRow(['Timestamp', 'Name', 'Message', 'Submitted At (ISO)']);
-  }
+  return tab;
 }
 
-function buildRow(sheetKey, payload) {
-  const now = new Date();
-
-  if (sheetKey === 'rsvp') {
-    return [
-      now,
-      sanitize(payload.fullName),
-      Number(payload.guests || 1),
-      sanitize(payload.dietaryNotes),
-      sanitize(payload.submittedAt),
-    ];
-  }
-
-  if (sheetKey === 'wish') {
-    return [
-      now,
-      sanitize(payload.name),
-      sanitize(payload.message),
-      sanitize(payload.submittedAt),
-    ];
-  }
-
-  return [now, JSON.stringify(payload)];
-}
-
-function sanitize(value) {
-  if (value === null || value === undefined) {
-    return '';
-  }
-  return String(value).trim();
+// Trims the text and stops anything a guest types from running as a formula
+function cleanText(value) {
+  const text = String(value === null || value === undefined ? '' : value).trim().slice(0, 1000);
+  return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
 function jsonResponse(data) {

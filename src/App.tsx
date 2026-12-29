@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { HeroContent } from './components/HeroContent';
 import { CornerFlowers } from './components/CornerFlowers';
 import { IntroVideo } from './components/IntroVideo';
+import { COUNTDOWN_PHOTO } from './photos';
 
 export default function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
@@ -68,7 +69,7 @@ export default function App() {
             {/* Music Toggle Button */}
             <button
               onClick={toggleMusic}
-              className="fixed bottom-8 right-8 z-[60] w-14 h-14 glass rounded-full flex items-center justify-center text-brand-gold-deep hover:bg-stone-800 hover:text-brand-champagne transition-all active:scale-90 shadow-2xl group"
+              className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-[60] w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center bg-stone-800 border border-white/20 text-brand-champagne hover:bg-stone-700 transition-all active:scale-90 shadow-2xl group"
             >
               <div className="absolute inset-0 rounded-full border border-brand-gold/20 scale-110 group-hover:scale-125 transition-transform" />
               {isMusicPlaying ? <Volume2 className="w-6 h-6" /> : <VolumeX className="w-6 h-6" />}
@@ -78,27 +79,26 @@ export default function App() {
 
             <HeroContent />
 
-            <section id="countdown" className="py-16 sm:py-32 relative overflow-hidden bg-brand-dark">
-              <CornerFlowers position="top-left" opacity={0.4} scale={1.2} />
-              <CornerFlowers position="bottom-right" opacity={0.4} scale={1.2} />
-              {/* Premium Background Ambient Glows */}
-              <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-                <div className="absolute -top-[20%] -right-[10%] w-[50%] h-[70%] bg-white/5 blur-[120px] rounded-full" />
-                <div className="absolute -bottom-[20%] -left-[10%] w-[50%] h-[70%] bg-brand-primary-light/10 blur-[120px] rounded-full" />
-              </div>
-              
-              <div className="relative z-10 max-w-5xl mx-auto px-6 flex flex-col items-center text-center">
+            {/* Section colours are sampled from the photo so its edges melt into the background */}
+            <section id="countdown" className="relative overflow-hidden bg-gradient-to-b from-[#1b2d26] via-[#1a2b24] to-[#0a1612] lg:min-h-screen lg:flex lg:items-center">
+              <img
+                src={COUNTDOWN_PHOTO}
+                alt="Deshani and Sampath looking at each other"
+                className="photo-melt block w-full max-w-2xl mx-auto lg:max-w-none lg:absolute lg:left-0 lg:bottom-0 lg:w-[46%] lg:h-full lg:object-cover lg:object-top"
+              />
+
+              <div className="relative z-10 w-full lg:w-[54%] lg:ml-auto px-6 pt-4 pb-16 sm:pb-24 lg:py-24 flex flex-col items-center text-center">
                 <div className="inline-flex items-center gap-4 mb-6">
                   <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-brand-primary-light/60" />
                   <span className="text-brand-primary-light uppercase tracking-[0.5em] text-[11px] font-semibold font-sans drop-shadow-sm">The Final Countdown</span>
                   <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-brand-primary-light/60" />
                 </div>
                 
-                <h2 className="text-5xl sm:text-7xl font-display text-white tracking-tight mb-6 drop-shadow-sm">
-                  Until We Say <span className="italic text-brand-primary-light font-light">"I Do"</span>
+                <h2 className="text-5xl sm:text-6xl xl:text-7xl font-display text-white tracking-tight mb-6 drop-shadow-sm">
+                  Until We Say <span className="italic text-brand-primary-light font-light whitespace-nowrap">"I Do"</span>
                 </h2>
                 
-                <p className="text-lg sm:text-xl font-serif italic text-white/80 mb-12 sm:mb-16 max-w-2xl text-center leading-relaxed">
+                <p className="text-lg sm:text-xl font-serif italic text-white/80 mb-6 sm:mb-10 max-w-2xl text-balance text-center leading-relaxed">
                   Time is standing still as we eagerly await the moment our forever begins.
                 </p>
 

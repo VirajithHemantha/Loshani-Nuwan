@@ -1,24 +1,22 @@
 type SheetName = 'rsvp' | 'wish';
 
 type SheetPayload = Record<string, string | number>;
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhDbJIKdO9pGm8HzO26lZmElLuVlq3OrEaEON9P3AhzJ40w-2PPhp4U807DEWg4aUF/exec";
+
+// Web app URL of google-apps-script/code.gs (Apps Script > Deploy)
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3zlnrlJ3-_Dj9_Uz6vDzBNgIZeioxMcYywjbutxlDfnyze3-3Lyd6WKU2GpPln8Q/exec';
+
 export async function submitToGoogleSheet(sheet: SheetName, payload: SheetPayload): Promise<void> {
   if (!GOOGLE_SCRIPT_URL) {
-    throw new Error('Missing GOOGLE_SCRIPT_URL');
+    throw new Error('Missing GOOGLE_SCRIPT_URL in src/googleSheets.ts');
   }
 
-  const body = new URLSearchParams();
-  body.append('sheet', sheet);
-  body.append('payload', JSON.stringify(payload));
-
-  // Google Apps Script web apps often run cross-origin without CORS headers.
-  // no-cors still sends the request, but the response is opaque to the browser.
-  await fetch(GOOGLE_SCRIPT_URL, {
+  // A form-encoded body avoids a CORS preflight, so the script's reply can be read
+  const response = await fetch(GOOGLE_SCRIPT_URL, {
     method: 'POST',
-    mode: 'no-cors',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
-    },
-    body: body.toString(),
+    body: new URLSearchParams({ sheet, payload: JSON.stringify(payload) }),
   });
+  const result = await response.json();
+  if (!result.ok) {
+    throw new Error(result.error || 'The RSVP was not saved');
+  }
 }
